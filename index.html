@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiz: Farmacologia Adrenérgica</title>
+    <!-- Carregando Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Carregando a fonte Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        /* Aplicando a fonte Inter como padrão */
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Estilo para preservar a formatação do texto das questões e explicações */
+        .whitespace-pre-line {
+            white-space: pre-line;
+        }
+
+        /* Animação de fade-in para o feedback */
+        .feedback-fade-in {
+            animation: fadeIn 0.5s ease-in-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+<body class="bg-gray-900 text-gray-200 min-h-screen">
+
+    <div class="container max-w-4xl mx-auto p-4 md:p-8">
+        
+        <!-- Cabeçalho -->
+        <header class="text-center mb-10">
+            <h1 class="text-3xl md:text-4xl font-bold text-white mb-2">Quiz Interativo: Farmacologia Adrenérgica</h1>
+            <p class="text-lg text-cyan-400">Teste seu conhecimento em Farmacologia do SNA Simpático (Nível Superior)</p>
+        </header>
+
+        <!-- Container do Quiz -->
+        <main id="quiz-container" class="space-y-8">
+            <!-- As questões serão injetadas aqui pelo JavaScript -->
+        </main>
+
+    </div>
+
+    <script>
+        // --- BANCO DE DADOS DAS QUESTÕES ---
+        // Exatamente as 20 questões, opções e gabaritos comentados do exercício anterior.
+        const quizData = [
+            // Seção 1
+            {
+                id: 'q1',
+                section: 'Seção 1: Agonistas de Ação Indireta',
+                question: 'Um paciente de 55 anos, em tratamento para depressão atípica com um inibidor da monoaminoxidase (IMAO) não seletivo (Tranilcipromina), é admitido na emergência com cefaleia occipital pulsátil severa, agitação, sudorese e PA de 220/130 mmHg. A esposa relata que ele participou de uma "noite de vinhos e queijos" horas antes. Qual é o mecanismo farmacodinâmico preciso desta interação hipertensiva?',
+                options: [
+                    { id: 'A', text: 'A tiramina presente nos alimentos atua como um potente agonista direto dos receptores alfa-1 vasculares, causando vasoconstrição sistêmica que não é compensada devido à inibição da MAO.' },
+                    { id: 'B', text: 'A tiramina é um agonista indireto que normally seria metabolizado pela MAO-A intestinal e hepática; na presença de um IMAO, ela atinge a circulação sistêmica, é captada pelos neurônios adrenérgicos e desloca grandes quantidades de noradrenalina das vesículas de armazenamento para a fenda sináptica.' },
+                    { id: 'C', text: 'A inibição da MAO pelo antidepressivo causa um acúmulo de noradrenalina pré-sináptica, e a tiramina compete com a noradrenalina pela recaptação (Uptake 1), potencializando o efeito hipertensivo.' },
+                    { id: 'D', text: 'O IMAO aumenta a sensibilidade dos receptores alfa e beta pós-sinápticos (upregulation), tornando-os hiper-reativos a pequenas quantidades de tiramina, que atua como um "falso neurotransmissor".' }
+                ],
+                correctAnswer: 'B',
+                explanation: 'Correta: B. A Tiramina é um simpatomimético indireto (promove liberação de NE). Normalmente, a MAO-A no intestino e fígado a destrói (metabolismo de primeira passagem). Um IMAO impede isso. A Tiramina circula, entra no neurônio adrenérgico (via Uptake 1) e age como a anfetamina: entra na vesícula (via VMAT) e desloca a NE para o citoplasma, que então sai para a fenda por transporte reverso, causando uma descarga maciça de NE e crise hipertensiva.\n\nA é errada porque a Tiramina não é um agonista direto.\nC é errada porque a Tiramina não compete pela recaptação dessa forma; ela é *transportada* para dentro.\nD é errada porque não há upregulation (o efeito é agudo) e a Tiramina não é um falso neurotransmissor (a Metildopa gera um).'
+            },
+            {
+                id: 'q2',
+                section: 'Seção 1: Agonistas de Ação Indireta',
+                question: 'Um estudante de medicina de 22 anos, diagnosticado com TDAH, discute com seu psiquiatra a diferença entre Lisdexanfetamina (Venvanse) e Metilfenidato (Ritalina). Farmacologicamente, por que a Lisdexanfetamina é considerada um pró-fármaco e qual a principal diferença em seu mecanismo de ação central comparado ao Metilfenidato, que justifica seu perfil de ação?',
+                options: [
+                    { id: 'A', text: 'O Metilfenidato é um pró-fármaco que inibe a MAO, enquanto a Lisdexanfetamina é um fármaco ativo que inibe a recaptação de dopamina (DAT) e noradrenalina (NET).' },
+                    { id: 'B', text: 'A Lisdexanfetamina (L-lisina-d-anfetamina) requer clivagem enzimática nos eritrócitos para liberar a d-anfetamina ativa; esta, por sua vez, atua primariamente inibindo a recaptação de DAT e NET, de forma idêntica ao Metilfenidato.' },
+                    { id: 'C', text: 'O Metilfenidato atua primariamente como um agonista direto dos receptores D2 pós-sinápticos, enquanto a Lisdexanfetamina promove a liberação de noradrenalina ao bloquear receptores alfa-2 pré-sinápticos.' },
+                    { id: 'D', text: 'A Lisdexanfetamina é um pró-fármaco que libera lentamente a d-anfetamina; esta, ao contrário do Metilfenidato (que é primariamente um inibidor de recaptação de DAT/NET), atua como substrato para os transportadores, revertendo seu fluxo e promovendo uma liberação maciça, não vesicular, de dopamina e noradrenalina.' }
+                ],
+                correctAnswer: 'D',
+                explanation: 'Correta: D. A Lisdexanfetamina é um pró-fármaco (L-lisina ligada à d-anfetamina) que sofre hidrólise lenta nos eritrócitos, liberando a d-anfetamina ativa de forma gradual. A anfetamina (d-anfetamina) e o Metilfenidato têm mecanismos *diferentes*. O Metilfenidato é um "bloqueador" (inibidor) da recaptação de DAT e NET. A anfetamina também bloqueia DAT/NET, mas sua ação principal (e mais potente/euforizante) é atuar como substrato do transportador, revertendo seu fluxo (efluxo) e "empurrando" DA/NE do citosol para a fenda (liberação não vesicular).\n\nA é errada (mecanismos invertidos/incorretos).\nB é errada porque o mecanismo da anfetamina *não* é idêntico ao do Metilfenidato.\nC é errada (mecanismos incorretos).'
+            },
+            {
+                id: 'q3',
+                section: 'Seção 1: Agonistas de Ação Indireta',
+                question: 'Um paciente de 28 anos é trazido ao pronto-socorro com dor torácica aguda, agitação psicomotora, midríase e PA 190/110 mmHg, FC 130 bpm. O ECG revela supradesnivelamento do segmento ST em derivações anteriores. O paciente admite uso de cocaína. Qual mecanismo explica a isquemia miocárdica induzida pela cocaína?',
+                options: [
+                    { id: 'A', text: 'A cocaína estimula diretamente os receptores beta-1 cardíacos (aumento da contratilidade e FC) e alfa-1 coronarianos (vasoespasmo), causando um desequilíbrio entre oferta e demanda de oxigênio.' },
+                    { id: 'B', text: 'A cocaína inibe a recaptação de noradrenalina (NET) e dopamina (DAT); o excesso de noradrenalina na sinapse cardíaca e vascular causa taquicardia/inotropismo positivo (beta-1) e intenso vasoespasmo coronariano (alfa-1).' },
+                    { id: 'C', text: 'A cocaína inibe a MAO e a COMT, impedindo a degradação das catecolaminas e levando ao acúmulo de metabólitos tóxicos que induzem lesão endotelial e trombose coronariana.' },
+                    { id: 'D', text: 'A cocaína promove a liberação ativa de noradrenalina das vesículas pré-sinápticas, um mecanismo similar ao da anfetamina, porém com início de ação mais rápido e potente.' }
+                ],
+                correctAnswer: 'B',
+                explanation: 'Correta: B. O mecanismo da cocaína é puramente a inibição da recaptação (bloqueio de NET, DAT, SERT). Ela não promove liberação (como a anfetamina) nem inibe o metabolismo (como IMAOs). O acúmulo de NE na fenda sináptica superestimula os receptores: beta-1 (aumenta FC, contratilidade e demanda de O2) e alfa-1 (causa vasoconstrição, incluindo as coronárias, diminuindo a oferta de O2).\n\nA é errada porque a cocaína não é um agonista *direto*.\nC é errada porque a cocaína não inibe MAO/COMT.\nD é errada porque a liberação vesicular é o mecanismo da anfetamina/tiramina, não da cocaína.'
+            },
+            {
+                id: 'q4',
+                section: 'Seção 1: Agonistas de Ação Indireta',
+                question: 'Um jovem de 19 anos é encontrado em um festival de música eletrônica com hipertermia severa (41,5°C), confusão mental, rigidez muscular e sudorese. Exames laboratoriais revelam hiponatremia. Suspeita-se de intoxicação por MDMA (Ecstasy). Embora o MDMA seja um derivado anfetamínico, seu perfil de toxicidade distinto (hipertermia e hiponatremia) é primariamente explicado por:',
+                options: [
+                    { id: 'A', text: 'Sua alta seletividade como inibidor da recaptação de dopamina (DAT), levando à síndrome dopaminérgica maligna.' },
+                    { id: 'B', text: 'Sua ação predominante como agonista de receptores alfa-2 centrais, causando disautonomia e desregulação térmica.' },
+                    { id: 'C', text: 'Sua potente ação de liberação e inibição da recaptação de serotonina (5-HT), muito superior à sua ação sobre DA/NE, induzindo síndrome serotoninérgica e potencial SIADH.' },
+                    { id: 'D', text: 'Sua capacidade de inibir irreversivelmente a MAO-B, levando a um acúmulo seletivo de dopamina no hipotálamo, que controla a temperatura.' }
+                ],
+                correctAnswer: 'C',
+                explanation: 'Correta: C. O MDMA é um derivado anfetamínico, mas com uma "personalidade" farmacológica única: é um potente liberador e inibidor de recaptação de Serotonina (5-HT), muito mais do que de Dopamina (DA) ou Noradrenalina (NE). A toxicidade aguda (hipertermia, rigidez) é uma manifestação clássica de Síndrome Serotoninérgica. A hiponatremia (baixa de sódio) é frequentemente causada pela secreção inapropriada de ADH (SIADH), também mediada por essa tempestade serotoninérgica.'
+            },
+            {
+                id: 'q5',
+                section: 'Seção 1: Agonistas de Ação Indireta',
+                question: 'Um paciente com feocromocitoma (tumor da medular adrenal) apresenta níveis cronicamente elevados de catecolaminas. Para preparar este paciente para a cirurgia, o manejo farmacológico visa inibir a síntese de catecolaminas. Qual fármaco atua especificamente inibindo a enzima tirosina hidroxilase, a etapa limitante da velocidade de toda a via biossintética das catecolaminas?',
+                options: [
+                    { id: 'A', text: 'Metildopa' },
+                    { id: 'B', text: 'Reserpina' },
+                    { id: 'C', text: 'Metirosina' },
+                    { id: 'D', text: 'Guanetidina' }
+                ],
+                correctAnswer: 'C',
+                explanation: 'Correta: C. A Metirosina (ou alfa-metil-tirosina) é o fármaco que inibe a Tirosina Hidroxilase, a enzima que converte Tirosina em L-DOPA, que é a etapa limitante da síntese de *todas* as catecolaminas (Dopamina, NE, Epi).\n\nA (Metildopa) interfere na via, mas como um "falso substrato", não inibindo a enzima limitante.\nB e D (Reserpina, Guanetidina) são fármacos que *depletam* os estoques vesiculares, mas não inibem a síntese.'
+            },
+            {
+                id: 'q6',
+                section: 'Seção 1: Agonistas de Ação Indireta',
+                question: 'Um paciente em tratamento de TDAH com Metilfenidato (Ritalina) refere que, se tomar o comprimido e logo após consumir uma grande quantidade de café (cafeína), sente palpitações e tremores intensos. Qual a interação farmacodinâmica mais provável?',
+                options: [
+                    { id: 'A', text: 'A cafeína inibe o metabolismo do Metilfenidato (inibição CYP1A2), aumentando sua concentração plasmática.' },
+                    { id: 'B', text: 'O Metilfenidato inibe a recaptação de NE, e a cafeína (um inibidor da fosfodiesterase e antagonista da adenosina) aumenta a liberação de NE e a sensibilidade do receptor pós-sináptico, resultando em um sinergismo adrenérgico.' },
+                    { id: 'C', text: 'Ambos os fármacos são agonistas diretos dos receptores beta-1 cardíacos, levando a um efeito aditivo na frequência cardíaca.' },
+                    { id: 'D', text: 'O Metilfenidato bloqueia a MAO, e a cafeína atua como a tiramina, deslocando a NE acumulada das vesículas.' }
+                ],
+                correctAnswer: 'B',
+                explanation: 'Correta: B. Esta é uma interação sinérgica. O Metilfenidato aumenta a NE na fenda (inibindo a recaptação). A Cafeína, por mecanismos diferentes (antagonismo de receptores de adenosina pré-sinápticos, que normalmente inibem a liberação de NE), *aumenta a liberação* de NE. O resultado é um aumento muito maior de NE na fenda do que qualquer um dos fármacos isoladamente.'
+            },
+            
+            // Seção 2
+            {
+                id: 'q7',
+                section: 'Seção 2: Agonistas de Ação Mista (Efedrina e Pseudoefedrina)',
+                question: 'Um paciente hipertenso e diabético, em uso de Metoprolol, desenvolve um resfriado e utiliza um descongestionante nasal contendo Pseudoefedrina. Horas depois, apresenta pico hipertensivo (PA 180/100 mmHg). Qual o mecanismo desta interação?',
+                options: [
+                    { id: 'A', text: 'A Pseudoefedrina é um agonista alfa-1 puro; o Metoprolol, ao bloquear os receptores beta-2 (vasodilatadores), deixa a ação alfa-1 da Pseudoefedrina "sem oposição", resultando em vasoconstrição severa.' },
+                    { id: 'B', text: 'A Pseudoefedrina (ação mista) estimula a liberação de NE e atua diretamente em receptores alfa-1. O Metoprolol (beta-1 seletivo) não consegue bloquear a vasoconstrição alfa-1 nem a taquicardia beta-1 induzida pela NE liberada.' },
+                    { id: 'C', text: 'O Metoprolol, mesmo sendo seletivo, em doses usuais pode bloquear receptores beta-2; a Pseudoefedrina (ação mista) estimula a liberação de NE que atua em alfa-1 (vasoconstrição) e beta-1 (taquicardia). A falha do Metoprolol em bloquear a ação alfa-1 é a causa da hipertensão.' },
+                    { id: 'D', text: 'A Pseudoefedrina inibe o metabolismo hepático do Metoprolol, levando a níveis tóxicos do betabloqueador, o que causa uma bradicardia reflexa severa seguida de hipertensão de rebote.' }
+                ],
+                correctAnswer: 'C',
+                explanation: 'Correta: C. Esta é uma interação complexa. O Metoprolol é beta-1 seletivo, mas essa seletividade é dose-dependente e relativa; em doses clínicas, ele pode ter algum bloqueio beta-2. A Pseudoefedrina (ação mista) libera NE e estimula receptores. A NE estimula alfa-1 (vasoconstrição) e beta-1 (taquicardia). O Metoprolol foi dado para *bloquear* a ação beta-1 (controlar a FC e PA), mas ele *não tem efeito* sobre a vasoconstrição alfa-1 induzida pela NE/Pseudoefedrina. Portanto, a PA sobe pela forte estimulação alfa-1.\n\nA é incorreta porque a Pseudoefedrina não é um agonista alfa-1 puro (é mista) e assume que o Metoprolol está bloqueando beta-2 (o que é o mecanismo da interação com Propranolol, não Metoprolol).'
+            },
+            {
+                id: 'q8',
+                section: 'Seção 2: Agonistas de Ação Mista (Efedrina e Pseudoefedrina)',
+                question: 'Durante uma anestesia raquidiana para cesariana, a paciente desenvolve hipotensão (PA 80/40 mmHg) e bradicardia (FC 45 bpm) devido ao bloqueio simpático. O anestesista precisa administrar um vasopressor. Por que a Efedrina é frequentemente preferida à Fenilefrina (um agonista alfa-1 puro) nesta situação específica?',
+                options: [
+                    { id: 'A', text: 'A Efedrina é um agonista beta-1 puro, corrigindo a bradicardia sem afetar a pressão arterial, que será corrigida com volume.' },
+                    { id: 'B', text: 'A Fenilefrina (agonista alfa-1) causaria vasoconstrição, mas agravaria a bradicardia por estimular o reflexo barorreceptor. A Efedrina, por ter ação mista (incluindo agonismo beta-1 direto), aumenta a PA (ação alfa e liberação de NE) e também a frequência cardíaca.' },
+                    { id: 'C', text: 'A Efedrina atravessa a barreira hematoencefálica, estimulando o centro vasomotor bulbar, enquanto a Fenilefrina tem ação puramente periférica.' },
+                    { id: 'D', text: 'A Efedrina tem ação mais prolongada por ser resistente à COMT, enquanto a Fenilefrina é rapidamente metabolizada pela MAO, tornando-a ineficaz na anestesia.' }
+                ],
+                correctAnswer: 'B',
+                explanation: 'Correta: B. O bloqueio simpático da raquianestesia causa veno e arteriodilatação (hipotensão) e bloqueia o efluxo simpático cardíaco (bradicardia). Se for usada Fenilefrina (agonista alfa-1 puro), ela corrige a vasodilatação, mas o aumento da PA dispara o reflexo barorreceptor (via nervo vago), que *piora* a bradicardia. A Efedrina (mista) também ativa alfa-1 (aumenta PA), mas sua ação *direta* em receptores beta-1 e *indireta* (liberação de NE) aumenta a FC e a contratilidade, contrapondo-se ao reflexo barorreceptor.'
+            },
+            {
+                id: 'q9',
+                section: 'Seção 2: Agonistas de Ação Mista (Efedrina e Pseudoefedrina)',
+                question: 'Um atleta de fisiculturismo é pego em um exame antidoping pelo uso de Efedrina. Ele a utilizava em associação com cafeína. Qual é a justificativa farmacológica para este uso (ilícito) visando a "queima de gordura"?',
+                options: [
+                    { id: 'A', text: 'A Efedrina é um análogo do hormônio tireoidiano (T3), aumentando diretamente o metabolismo basal no tecido adiposo.' },
+                    { id: 'B', text: 'A Efedrina atua como agonista direto dos receptores beta-3 no tecido adiposo marrom, e a cafeína inibe a fosfodiesterase, potencializando o AMPc intracelular e, consequentemente, a lipólise e a termogênese.' },
+                    { id: 'C', text: 'A Efedrina atua primariamente no SNC inibindo o centro da fome (similar às anfetaminas), e a cafeína aumenta a diurese, levando à perda de peso.' },
+                    { id: 'D', text: 'A Efedrina e a cafeína bloqueiam a recaptação de dopamina no núcleo accumbens, reduzindo a busca por alimentos calóricos (efeito de recompensa).' }
+                ],
+                correctAnswer: 'B',
+                explanation: 'Correta: B. A Efedrina/Pseudoefedrina são agonistas beta-adrenérgicos (diretos e indiretos). A estimulação de receptores beta (principalmente B3 em tecido adiposo, mas também B2) ativa la adenilil ciclase, aumenta o AMPc e ativa a lipase hormônio-sensível, promovendo lipólise (quebra de gordura) e termogênese (aumento do metabolismo basal). A Cafeína inibe a fosfodiesterase, enzima que *quebra* o AMPc. Ao inibi-la, a cafeína mantém os níveis de AMPc elevados, potencializando o efeito lipolítico da efedrina (sinergismo).'
+            },
+
+            // Seção 3
+            {
+                id: 'q10',
+                section: 'Seção 3: Antagonistas de Ação Direta (Bloqueadores Alfa)',
+                question: 'Um paciente com feocromocitoma está sendo preparado para cirurgia. O tratamento inicial é feito com Fenoxibenzamina (um bloqueador alfa não seletivo). Por que a Fenoxibenzamina é preferível à Fentolamina (também não seletiva) ou à Prazosina (alfa-1 seletiva) neste cenário?',
+                options: [
+                    { id: 'A', text: 'A Fenoxibenzamina é o único bloqueador alfa que também bloqueia receptores beta, prevenindo a taquicardia induzida pelas catecolaminas.' },
+                    { id: 'B', text: 'A Fenoxibenzamina forma uma ligação covalente (irreversível) com os receptores alfa, impedindo que os surtos maciços de catecolaminas do tumor superem o bloqueio, ao contrário dos bloqueadores competitivos (Fentolamina, Prazosina).' },
+                    { id: 'C', text: 'A Prazosina causaria hipotensão postural severa, enquanto a Fenoxibenzamina, por bloquear alfa-2, previne a vasodilatação e mantém a PA estável.' },
+                    { id: 'D', text: 'A Fenoxibenzamina é um pró-fármaco ativado apenas no tecido tumoral, poupando os receptores sistêmicos e causando menos efeitos colaterais.' }
+                ],
+                correctAnswer: 'B',
+                explanation: 'Correta: B. A Fenoxibenzamina é um bloqueador alfa *não competitivo* e *irreversível* (alquila o receptor). O feocromocitoma libera surtos de NE/Epi. Um bloqueador competitivo (como Fentolamina ou Prazosina) poderia ser "superado" por concentrações maciças de catecolaminas. O bloqueio irreversível da Fenoxibenzamina garante que a PA permaneça controlada mesmo durante um surto do tumor.\n\nA é errada (não bloqueia beta).\nC é errada (o bloqueio alfa-2 da Fenoxibenzamina causa taquicardia reflexa, não estabilidade).'
+            },
+            {
+                id: 'q11',
+                section: 'Seção 3: Antagonistas de Ação Direta (Bloqueadores Alfa)',
+                question: 'Um paciente de 70 anos com Hiperplasia Prostática Benigna (HPB) e hipertensão arterial inicia tratamento com Doxazosina. Na primeira noite, ele levanta-se para urinar, sente tontura e sofre uma síncope ("fenômeno da primeira dose"). Este efeito é primariamente mediado por:',
+                options: [
+                    { id: 'A', text: 'Bloqueio dos receptores alfa-1A no colo da bexiga, causando relaxamento abrupto e resposta vasovagal.' },
+                    { id: 'B', text: 'Bloqueio dos receptores alfa-1B nas arteríolas de resistência, levando a uma queda abrupta da resistência vascular periférica.' },
+                    { id: 'C', text: 'Bloqueio dos receptores alfa-1B nas veias de capacitância, causando venodilatação, diminuição do retorno venoso e hipotensão ortostática.' },
+                    { id: 'D', text: 'Bloqueio dos receptores alfa-1 no SNC, levando a uma sedação profunda e síncope de origem central.' }
+                ],
+                correctAnswer: 'C',
+                explanation: 'Correta: C. O "fenômeno da primeira dose" (hipotensão ortostática/síncope) dos bloqueadores alfa-1 é primariamente um efeito *venoso*. O bloqueio dos receptores alfa-1 nas veias de capacitância causa venodilatação, levando ao represamento de sangue nas extremidades inferiores ao levantar-se. Isso diminui drasticamente o retorno venoso ao coração, reduzindo o débito cardíaco e causando a síncope. O bloqueio arteriolar (B) contribui para a hipotensão, mas a ortostase é majoritariamente venosa.'
+            },
+            {
+                id: 'q12',
+                section: 'Seção 3: Antagonistas de Ação Direta (Bloqueadores Alfa)',
+                question: 'Um paciente de 65 anos, normotenso, apresenta sintomas urinários obstrutivos severos devido à HPB. O urologista opta por iniciar Tansulosina. Qual a principal vantagem farmacodinâmica da Tansulosina sobre a Doxazosina para *este* paciente específico?',
+                options: [
+                    { id: 'A', text: 'A Tansulosina também bloqueia receptores 5-alfa-redutase, tratando a causa da hiperplasia, enquanto a Doxazosina é apenas sintomática.' },
+                    { id: 'B', text: 'A Tansulosina tem maior seletividade para os receptores alfa-1A (predominantes na próstata) em detrimento dos alfa-1B (predominantes nos vasos sanguíneos), minimizando o risco de hipotensão.' },
+                    { id: 'C', text: 'A Tansulosina é um agonista parcial, causando menos efeitos adversos, enquanto a Doxazosina é um antagonista completo.' },
+                    { id: 'D', text: 'A Tansulosina tem uma meia-vida mais longa, permitindo uma única dose diária, o que melhora a adesão e reduz os picos de hipotensão.' }
+                ],
+                correctAnswer: 'B',
+                explanation: 'Correta: B. Os receptores alfa-1 têm subtipos. A Doxazosina e a Prazosina são não seletivas para os subtipos (bloqueiam alfa-1A, 1B, 1D). A Tansulosina (Flomax) é "uroseletiva", tendo afinidade muito maior pelo subtipo alfa-1A (que predomina no músculo liso da próstata e colo da bexiga) do que pelo alfa-1B (nos vasos sanguíneos). Para um paciente normotenso, isso é ideal, pois trata os sintomas urinários sem causar hipotensão significativa.'
+            },
+            {
+                id: 'q13',
+                section: 'Seção 3: Antagonistas de Ação Direta (Bloqueadores Alfa)',
+                question: 'Durante a infusão de noradrenalina em acesso periférico para choque séptico, ocorre extravasamento do fármaco. O tecido circundante torna-se pálido, frio e necrótico. O antídoto de escolha, que deve ser infiltrado localmente, é a Fentolamina. Por que a Fentolamina é usada e não o Propranolol?',
+                options: [
+                    { id: 'A', text: 'O Propranolol (beta-bloqueador) agravaria a isquemia, pois bloquearia a pequena vasodilatação mediada por beta-2, deixando a intensa vasoconstrição alfa-1 da noradrenalina "sem oposição". A Fentolamina reverte esta vasoconstrição alfa-1.' },
+                    { id: 'B', text: 'A Fentolamina é um agonista muscarínico que causa vasodilatação colinérgica local, neutralizando a vasoconstrição adrenérgica.' },
+                    { id: 'C', text: 'O Propranolol não pode ser administrado subcutaneamente, enquanto a Fentolamina é desenhada para infiltração local.' },
+                    { id: 'D', text: 'A Fentolamina inibe a liberação de mais noradrenalina ao estimular receptores alfa-2 pré-sinápticos.' }
+                ],
+                correctAnswer: 'A',
+                explanation: 'Correta: A. O extravasamento de Noradrenalina causa isquemia tecidual por vasoconstrição alfa-1 intensa. O antídoto é um bloqueador alfa (Fentolamina). Administrar Propranolol (beta-bloqueador não seletivo) seria desastroso: a NE também estimula beta-2 (que causa *alguma* vasodilatação), e o bloqueio beta-2 deixaria a estimulação alfa-1 totalmente "sem oposição", piorando o vasoespasmo e a necrose.'
+            },
+
+            // Seção 4
+            {
+                id: 'q14',
+                section: 'Seção 4: Antagonistas de Ação Direta (Bloqueadores Beta)',
+                question: 'Um paciente de 60 anos, hipertenso, asmático e diabético tipo 1 em uso de insulina, precisa de um anti-hipertensivo. A escolha de Propranolol (não seletivo) seria particularly perigosa neste paciente por três razões principais. Assinale a alternativa que descreve corretamente o mecanismo de *uma* dessas contraindicações.',
+                options: [
+                    { id: 'A', text: 'O bloqueio beta-2 hepático impede a gliconeogênese e a glicogenólise induzidas por catecolaminas, exacerbando uma crise hipoglicêmica.' },
+                    { id: 'B', text: 'O bloqueio beta-1 renal aumenta a liberação de renina, piorando a hipertensão e a nefropatia diabética.' },
+                    { id: 'C', text: 'O bloqueio beta-2 causa broncodilatação severa, o que pode mascarar os sintomas de uma crise asmática.' },
+                    { id: 'D', text: 'O bloqueio beta-1 no pâncreas inibe a liberação de insulina estimulada pela glicose, causando hiperglicemia severa e cetoacidose.' }
+                ],
+                correctAnswer: 'A',
+                explanation: 'Correta: A. Esta é uma contraindicação metabólica crucial. Os sintomas de alerta da hipoglicemia (taquicardia, tremor, ansiedade) são mediados pela descarga simpática (catecolaminas). Betabloqueadores *mascaram* esses sintomas. Pior ainda, a recuperação da hipoglicemia depende da glicogenólise e gliconeogênese no fígado, processos que são estimulados por catecolaminas via receptores *beta-2*. O Propranolol (não seletivo) bloqueia essa via de recuperação.\n\nC é errada (bloqueio B2 causa *broncoespasmo*).\nD é errada (a liberação de insulina é inibida por alfa-2, não beta-1).'
+            },
+            {
+                id: 'q15',
+                section: 'Seção 4: Antagonistas de Ação Direta (Bloqueadores Beta)',
+                question: 'Uma paciente de 72 anos, em tratamento de angina com Atenolol, retorna ao cardiologista queixando-se de cansaço, pesadelos vívidos e confusão. O médico decide trocar o Atenolol pelo Metoprolol. Esta troca é farmacologicamente inadequada para resolver os sintomas porque:',
+                options: [
+                    { id: 'A', text: 'O Atenolol é um agonista parcial (atividade simpatomimética intrínseca), e trocá-lo por um antagonista puro (Metoprolol) piorará a angina.' },
+                    { id: 'B', text: 'O Atenolol é hidrossolúvel e penetra mal na BHE; o Metoprolol é lipossolúvel e penetra facilmente na BHE. A troca, na verdade, *pioraria* os efeitos centrais.' },
+                    { id: 'C', text: 'O Metoprolol tem ação bloqueadora alfa-1 adicional (como o Carvedilol), o que causa hipotensão postural e confusão, enquanto o Atenolol é puramente beta-1.' },
+                    { id: 'D', text: 'Os sintomas da paciente (pesadelos, confusão) não são relacionados ao betabloqueador, mas sim ao Atenolol ser não seletivo; o Metoprolol, sendo seletivo, resolveria o problema.' }
+                ],
+                correctAnswer: 'B',
+                explanation: 'Correta: B. Os efeitos adversos no SNC (fadiga, letargia, pesadelos, confusão) dependem da penetração do fármaco na BHE. Isso é determinado pela lipossolubilidade. O Atenolol é hidrossolúvel (hidrofílico) e penetra mal na BHE, sendo a escolha para *evitar* esses efeitos. O Metoprolol (e o Propranolol) são lipossolúveis e penetram facilmente. Trocar Atenolol por Metoprolol para tratar sintomas centrais é um erro farmacológico; iria, na verdade, causá-los ou piorá-los.'
+            },
+            {
+                id: 'q16',
+                section: 'Seção 4: Antagonistas de Ação Direta (Bloqueadores Beta)',
+                question: 'Um paciente com insuficiência cardíaca crônica (ICC) com fração de ejeção reduzida (FEr) inicia tratamento com Carvedilol. Embora betabloqueadores sejam inotrópicos negativos, eles melhoram a sobrevida na ICC. O Carvedilol possui uma vantagem teórica sobre o Metoprolol (tartarato) neste cenário devido ao seu mecanismo de ação duplo, que é:',
+                options: [
+                    { id: 'A', text: 'Bloqueio beta-1 seletivo e liberação de óxido nítrico (NO), promovendo vasodilatação.' },
+                    { id: 'B', text: 'Bloqueio beta-1, beta-2 (não seletivo) e bloqueio alfa-1, promovendo redução da pós-carga.' },
+                    { id: 'C', text: 'Bloqueio beta-1 e atividade simpatomimética intrínseca (ASI), o que poupa a frequência cardíaca.' },
+                    { id: 'D', text: 'Bloqueio beta-1 e inibição da recaptação de noradrenalina, aumentando a contratilidade de forma controlada.' }
+                ],
+                correctAnswer: 'B',
+                explanation: 'Correta: B. O Carvedilol é um betabloqueador de terceira geração. Diferente do Metoprolol (beta-1 seletivo), o Carvedilol bloqueia beta-1, beta-2 e, crucialmente, *alfa-1*. Na ICC, o coração falha em bombear contra a alta resistência vascular periférica (pós-carga). O bloqueio alfa-1 do Carvedilol reduz essa resistência (causa vasodilatação), "aliviando" o trabalho do coração, um benefício adicional ao bloqueio beta-1 (que diminui o remodelamento cardíaco e a FC).\n\nA descreve o Nebivolol.\nC descreve o Pindolol (betabloqueador com ASI).'
+            },
+            {
+                id: 'q17',
+                section: 'Seção 4: Antagonistas de Ação Direta (Bloqueadores Beta)',
+                question: 'Por que o uso de betabloqueadores não seletivos (como o Propranolol) é contraindicado em pacientes com Doença Vascular Periférica (DVP) grave, como a Síndrome de Raynaud?',
+                options: [
+                    { id: 'A', text: 'Porque o bloqueio beta-1 reduz o débito cardíaco, diminuindo a perfusão para as extremidades já comprometidas.' },
+                    { id: 'B', text: 'Porque o bloqueio beta-2 nos vasos sanguíneos da musculatura esquelética e pele impede a vasodilatação, permitindo a predominância da ação vasoconstritora alfa-1, piorando a isquemia periférica.' },
+                    { id: 'C', text: 'Porque o Propranolol estimula diretamente os receptores alfa-1, causando vasoespasmo ativo nas extremidades.' },
+                    { id: 'D', text: 'Porque o Propranolol inibe a agregação plaquetária, aumentando o risco de sangramento em placas ateroscleróticas instáveis.' }
+                ],
+                correctAnswer: 'B',
+                explanation: 'Correta: B. A perfusão da pele e dos leitos vasculares periféricos é um equilíbrio entre a vasoconstrição (mediada por alfa-1) e a vasodilatação (mediada por beta-2). Em pacientes com DVP ou Raynaud, o tônus vasoconstritor já é problemático. O Propranolol, ao bloquear os receptores beta-2, remove a única influência vasodilatadora adrenérgica, deixando a estimulação alfa-1 "sem oposição" (unopposed alpha-stimulation), o que piora o vasoespasmo e a isquemia nas extremidades.'
+            },
+
+            // Seção 5
+            {
+                id: 'q18',
+                section: 'Seção 5: Antagonistas de Ação Indireta e Casos de Integração',
+                question: 'Uma gestante de 32 semanas é diagnosticada com pré-eclâmpsia (PA 160/110 mmHg). O obstetra inicia tratamento com Metildopa. Qual é o mecanismo de ação *final* da Metildopa?',
+                options: [
+                    { id: 'A', text: 'A Metildopa é um inibidor da DOPA descarboxilase, impedindo a formação de dopamina e noradrenalina, e esgotando os estoques de catecolaminas.' },
+                    { id: 'B', text: 'A Metildopa é convertida em alfa-metildopamina e, subsequentemente, em alfa-metilnoradrenalina; este "falso neurotransmissor" atua como um agonista nos receptores alfa-2 pré-sinápticos no tronco cerebral, inibindo o efluxo simpático.' },
+                    { id: 'C', text: 'A Metildopa atua perifericamente como um antagonista competitivo dos receptores alfa-1, causando vasodilatação direta sem afetar o fluxo útero-placentário.' },
+                    { id: 'D', text: 'A Metildopa é um agonista beta-2, promovendo vasodilatação sistêmica, o que reduz a pressão arterial e aumenta o fluxo sanguíneo para o feto.' }
+                ],
+                correctAnswer: 'B',
+                explanation: 'Correta: B. A Metildopa é um pró-fármaco. Ela entra no cérebro e é metabolizada pela via de síntese da NE (DOPA descarboxilase, Dopamina beta-hidroxilase) em um "falso neurotransmissor", a alfa-metilnoradrenalina. Esta molécula não é um antagonista; ela é um *agonista* potente dos receptores alfa-2 pré-sinápticos no tronco cerebral (núcleo do trato solitário), o mesmo alvo da Clonidina. A estimulação desses receptores inibe o efluxo simpático para a periferia, causando vasodilatação e queda da PA.'
+            },
+            {
+                id: 'q19',
+                section: 'Seção 5: Antagonistas de Ação Indireta e Casos de Integração',
+                question: 'Um paciente em uso de Clonidina (agonista alfa-2 central) para hipertensão resistente decide parar o medicamento abruptamente. Ele desenvolve uma crise hipertensiva de rebote severa, com taquicardia, sudorese e ansiedade. Este fenômeno ocorre porque:',
+                options: [
+                    { id: 'A', text: 'A Clonidina causa uma depleção crônica dos estoques de noradrenalina; ao parar, ocorre uma superprodução compensatória.' },
+                    { id: 'B', text: 'A supressão simpática crônica pela Clonidina leva a um "upregulation" (aumento da densidade e sensibilidade) dos receptores adrenérgicos pós-sinápticos; a retomada do efluxo simpático normal encontra esses receptores hipersensíveis.' },
+                    { id: 'C', text: 'A Clonidina tem um metabólito ativo com ação beta-agonista que se acumula, e sua suspensão revela um efeito beta-bloqueador súbito.' },
+                    { id: 'D', text: 'A Clonidina é um inibidor irreversível da MAO; sua suspensão abrupta permite o metabolismo rápido da noradrenalina, causando um desequilíbrio autonômico.' }
+                ],
+                correctAnswer: 'B',
+                explanation: 'Correta: B. A Clonidina (agonista alfa-2 central) "engana" o cérebro, fazendo-o pensar que há excesso de atividade simpática, e por isso ele *desliga* o efluxo simpático periférico. O corpo, cronicamente privado de estimulação simpática, tenta compensar tornando-se hipersensível: ele aumenta o número e a sensibilidade dos receptores adrenérgicos (upregulation). Quando a Clonidina é retirada abruptamente, o efluxo simpático (que estava "freado") volta ao normal, mas agora ele encontra um campo de receptores super-sensíveis, resultando em uma resposta simpática exagerada (crise hipertensiva de rebote).'
+            },
+            {
+                id: 'q20',
+                section: 'Seção 5: Antagonistas de Ação Indireta e Casos de Integração',
+                question: 'Um paciente chega à emergência com dor torácica, agitação, midríase e PA 200/120 mmHg após uso de cocaína. Um médico residente sugere administrar Propranolol IV para controlar a taquicardia e a hipertensão. O médico sênior intervém imediatamente, afirmando que esta conduta é contraindicada e pode ser fatal. Por quê?',
+                options: [
+                    { id: 'A', text: 'O Propranolol compete com a cocaína pelo mesmo sítio de ligação no receptor beta-1, anulando o efeito de ambos e causando assistolia.' },
+                    { id: 'B', text: 'O Propranolol é metabolizado pela mesma enzima que a cocaína (esterase plasmática), aumentando os níveis de cocaína e o risco de convulsões.' },
+                    { id: 'C', text: 'A cocaína aumenta a noradrenalina, que estimula alfa-1 (vasoconstrição) e beta (taquicardia/vasodilatação-B2). O bloqueio dos receptores beta (especialmente B2) com Propranolol deixa a estimulação alfa-1 "sem oposição", levando a um vasoespasmo coronariano paradoxal e piora da hipertensão.' },
+                    { id: 'D', text: 'O Propranolol, sendo lipossolúvel, atravessa a BHE e potencializa os efeitos psicomotores da cocaína, levando à síndrome serotoninérgica.' }
+                ],
+                correctAnswer: 'C',
+                explanation: 'Correta: C. Este é o cenário clínico clássico de "estimulação alfa sem oposição". A cocaína bloqueia a recaptação de NE, que estimula *todos* os receptores adrenérgicos. A estimulação beta-1 causa taquicardia (ruim). A estimulação alfa-1 causa vasoconstrição coronariana (ruim). A estimulação beta-2 causa *alguma* vasodilatação periférica e coronariana (bom). Se o Propranolol (não seletivo) é administrado, ele bloqueia tanto o beta-1 (bom) quanto o beta-2 (ruim). Ao bloquear o beta-2, ele remove o único efeito vasodilatador, deixando a intensa estimulação alfa-1 "sem oposição", o que paradoxalmente piora o vasoespasmo coronariano e a hipertensão. O tratamento correto envolve vasodilatadores (nitroglicerina) e benzodiazepínicos (para sedação e redução do efluxo simpático central).'
+            }
+        ];
+
+
+        // --- LÓGICA DO QUIZ ---
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const quizContainer = document.getElementById('quiz-container');
+
+            // 1. Renderizar todas as questões na tela
+            function renderQuiz() {
+                quizData.forEach((q, index) => {
+                    // Criar o card da questão
+                    const questionCard = document.createElement('div');
+                    questionCard.className = 'bg-gray-800 p-6 md:p-8 rounded-lg shadow-xl question-card';
+                    questionCard.id = `card-${q.id}`;
+
+                    // Criar o HTML interno do card
+                    const optionsHtml = q.options.map(opt => `
+                        <button class="answer-btn w-full text-left p-4 rounded-lg bg-gray-700 hover:bg-gray-600 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-cyan-500"
+                                data-question-id="${q.id}"
+                                data-answer-id="${opt.id}">
+                            <span class="font-bold text-cyan-300 mr-2">${opt.id}.</span>
+                            <span class="text-gray-300">${opt.text}</span>
+                        </button>
+                    `).join('');
+
+                    questionCard.innerHTML = `
+                        <div class="border-b border-gray-700 pb-3 mb-4">
+                           <h2 class="text-lg font-semibold text-cyan-400 mb-1">${q.section}</h2>
+                           <h3 class="text-xl font-bold text-white">Questão ${index + 1}</h3>
+                        </div>
+                        <p class="text-gray-300 mb-6 whitespace-pre-line">${q.question}</p>
+                        <div class="space-y-3" id="options-${q.id}">
+                            ${optionsHtml}
+                        </div>
+                        <div id="feedback-${q.id}" class="hidden mt-5"></div>
+                    `;
+                    
+                    quizContainer.appendChild(questionCard);
+                });
+            }
+
+            // 2. Adicionar o listener de clique (usando delegação de eventos)
+            quizContainer.addEventListener('click', (e) => {
+                const clickedButton = e.target.closest('.answer-btn');
+                
+                // Ignorar cliques fora dos botões de resposta
+                if (!clickedButton || clickedButton.disabled) {
+                    return;
+                }
+                
+                handleAnswerClick(clickedButton);
+            });
+
+            // 3. Função para processar a resposta
+            function handleAnswerClick(btn) {
+                const questionId = btn.dataset.questionId;
+                const selectedAnswerId = btn.dataset.answerId;
+
+                // Encontrar os dados da questão
+                const q = quizData.find(item => item.id === questionId);
+                if (!q) return;
+
+                // Encontrar os elementos no DOM
+                const feedbackEl = document.getElementById(`feedback-${q.id}`);
+                const optionsContainer = document.getElementById(`options-${q.id}`);
+
+                const isCorrect = (selectedAnswerId === q.correctAnswer);
+
+                // Desabilitar todos os botões desta questão
+                optionsContainer.querySelectorAll('.answer-btn').forEach(button => {
+                    button.disabled = true;
+                    button.classList.add('opacity-70', 'cursor-not-allowed');
+                    button.classList.remove('hover:bg-gray-600', 'focus:ring-cyan-500');
+                });
+
+                // Destacar a resposta correta
+                const correctBtn = optionsContainer.querySelector(`[data-answer-id="${q.correctAnswer}"]`);
+                if (correctBtn) {
+                    correctBtn.classList.remove('bg-gray-700');
+                    correctBtn.classList.add('bg-green-800', 'ring-2', 'ring-green-500');
+                    correctBtn.querySelector('span:first-child').classList.remove('text-cyan-300');
+                    correctBtn.querySelector('span:first-child').classList.add('text-green-200');
+                }
+
+                // Criar o HTML do feedback
+                let feedbackMsg = '';
+                if (isCorrect) {
+                    // Resposta correta (botão clicado já está verde)
+                    feedbackMsg = `
+                        <div class="p-4 rounded-lg bg-green-900 border border-green-700">
+                            <strong class="text-lg text-green-200">Correto!</strong>
+                            <p class="text-green-300 mt-1">Você selecionou a alternativa ${selectedAnswerId}.</p>
+                        </div>
+                    `;
+                } else {
+                    // Resposta incorreta (marcar o botão clicado de vermelho)
+                    btn.classList.remove('bg-gray-700');
+                    btn.classList.add('bg-red-800', 'ring-2', 'ring-red-500');
+                    btn.querySelector('span:first-child').classList.remove('text-cyan-300');
+                    btn.querySelector('span:first-child').classList.add('text-red-200');
+
+                    feedbackMsg = `
+                        <div class="p-4 rounded-lg bg-red-900 border border-red-700">
+                            <strong class="text-lg text-red-200">Incorreto.</strong>
+                            <p class="text-red-300 mt-1">Você selecionou ${selectedAnswerId}, mas a resposta correta é a ${q.correctAnswer}.</p>
+                        </div>
+                    `;
+                }
+
+                // Criar o HTML da explicação detalhada (Gabarito Comentado)
+                const explanationHtml = `
+                    <div class="mt-4 p-5 bg-gray-700 rounded-lg shadow-inner">
+                        <h4 class="text-lg font-semibold text-gray-100 mb-3 border-b border-gray-600 pb-2">Análise Detalhada</h4>
+                        <p class="text-gray-300 whitespace-pre-line text-sm md:text-base">${q.explanation}</p>
+                    </div>
+                `;
+
+                // Exibir o feedback e a explicação
+                feedbackEl.innerHTML = feedbackMsg + explanationHtml;
+                feedbackEl.classList.remove('hidden');
+                feedbackEl.classList.add('feedback-fade-in');
+
+                // Rolar suavemente para o feedback
+                feedbackEl.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+
+            // Iniciar o quiz
+            renderQuiz();
+        });
+    </script>
+</body>
+</html>
